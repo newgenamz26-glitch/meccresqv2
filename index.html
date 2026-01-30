@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MECC AMAL v2.0</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0f9ff;
+            -webkit-tap-highlight-color: transparent;
+        }
+        @keyframes pulse-sky {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(14, 165, 233, 0.4); }
+            70% { box-shadow: 0 0 0 10px rgba(14, 165, 233, 0); }
+        }
+        .pulse-sky {
+            animation: pulse-sky 2s infinite;
+        }
+        @keyframes fade-in-up {
+            from {
+                opacity: 0;
+                transform: translateY(1rem);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .animate-fade-in-up {
+            opacity: 0;
+            animation: fade-in-up 0.4s ease-out forwards;
+        }
+        @keyframes slide-out-right {
+            from {
+                transform: translateX(0);
+                opacity: 1;
+            }
+            to {
+                transform: translateX(calc(100% + 2rem));
+                opacity: 0;
+            }
+        }
+        .animate-slide-out-right {
+            animation: slide-out-right 0.4s ease-in forwards;
+        }
+        @keyframes new-entry-highlight-anim {
+            0% {
+                border-color: #2dd4bf; /* teal-400 */
+                box-shadow: 0 0 0 4px rgba(45, 212, 191, 0.4);
+            }
+            100% {
+                border-color: #bae6fd; /* sky-200 */
+                box-shadow: 0 0 0 0 rgba(45, 212, 191, 0);
+            }
+        }
+        .new-entry-highlight {
+            animation: new-entry-highlight-anim 5s ease-out forwards;
+        }
+        @keyframes progress-bar-shine {
+          0% { background-position: 200% 0; }
+          100% { background-position: -200% 0; }
+        }
+        .progress-bar-indeterminate {
+          background-size: 200% 100%;
+          animation: progress-bar-shine 2s linear infinite;
+        }
+    </style>
+<script type="importmap">
+{
+  "imports": {
+    "rxjs": "https://esm.sh/rxjs@^7.8.2?conditions=es2015",
+    "rxjs/operators": "https://esm.sh/rxjs@^7.8.2/operators?conditions=es2015",
+    "rxjs/ajax": "https://esm.sh/rxjs@^7.8.2/ajax?conditions=es2015",
+    "rxjs/webSocket": "https://esm.sh/rxjs@^7.8.2/webSocket?conditions=es2015",
+    "rxjs/testing": "https://esm.sh/rxjs@^7.8.2/testing?conditions=es2015",
+    "rxjs/fetch": "https://esm.sh/rxjs@^7.8.2/fetch?conditions=es2015",
+    "@angular/platform-browser": "https://esm.sh/@angular/platform-browser@~21.1.1?external=rxjs",
+    "@angular/core": "https://esm.sh/@angular/core@~21.1.1?external=rxjs",
+    "@angular/compiler": "https://esm.sh/@angular/compiler@~21.1.1?external=rxjs",
+    "@angular/common": "https://esm.sh/@angular/common@~21.1.1?external=rxjs",
+    "@angular/common/http": "https://esm.sh/@angular/common@~21.1.1/http?external=rxjs",
+    "@angular/forms": "https://esm.sh/@angular/forms@~21.1.1?external=rxjs",
+    "@google/genai": "https://esm.sh/@google/genai@^1.38.0?external=rxjs",
+    "jspdf": "https://esm.sh/jspdf@^2.5.1",
+    "html2canvas": "https://esm.sh/html2canvas@^1.4.1",
+    "@angular/core/rxjs-interop": "https://esm.sh/@angular/core@~21.1.1/rxjs-interop?external=rxjs"
+  }
+}
+</script>
+</head>
+<body class="pb-24">
+    <app-root></app-root>
+</body>
+</html>

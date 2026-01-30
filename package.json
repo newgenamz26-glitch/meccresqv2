@@ -1,0 +1,24 @@
+{
+  "name": "mecc-amal-smart-response",
+  "version": "2.6.0",
+  "private": true,
+  "scripts": {
+    "build": "ng build"
+  },
+  "dependencies": {
+    "@angular/common": "~21.1.1",
+    "@angular/compiler": "~21.1.1",
+    "@angular/core": "~21.1.1",
+    "@angular/forms": "~21.1.1",
+    "@angular/platform-browser": "~21.1.1",
+    "@google/genai": "^1.38.0",
+    "html2canvas": "^1.4.1",
+    "jspdf": "^2.5.1",
+    "rxjs": "^7.8.2"
+  },
+  "devDependencies": {
+    "@angular/build": "~21.1.1",
+    "@angular/cli": "~21.1.1",
+    "typescript": "~5.9.2"
+  }
+}

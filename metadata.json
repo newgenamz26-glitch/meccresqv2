@@ -1,0 +1,9 @@
+{
+  "name": "MECC AMAL Smart Response i",
+  "description": "An Angular application for MECC AMAL to manage active programs, track responder attendance, and configure cloud settings. This app provides a smart, cloud-based response system. v 2..7 integrated mecc and responder data ",
+  "requestFramePermissions": [
+    "camera",
+    "microphone",
+    "geolocation"
+  ]
+}

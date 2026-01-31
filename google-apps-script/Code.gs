@@ -15,7 +15,7 @@ var SHEET_NAMES = {
   PROGRAMS: 'Programs',
   ATTENDANCE: 'Attendance',
   RESPONDERS: 'Responders',
-  CASE_REPORTS: 'CaseReports',
+  CASE_REPORTS: 'mecc_casereports_mirror',
   PROGRAM_DETAILS: 'ProgramDetails'
 };
 
@@ -203,7 +203,7 @@ function mecc_validateSheetStructure(sheetName) {
   var requiredHeaders = {};
   requiredHeaders[SHEET_NAMES.PROGRAMS] = ["ID Program", "Nama Program"];
   requiredHeaders[SHEET_NAMES.ATTENDANCE] = ["Nama", "Masa Masuk"]; // Updated required headers
-  requiredHeaders[SHEET_NAMES.CASE_REPORTS] = ["ID Kes", "ID Program", "Butiran", "Status", "Masa Laporan", "Lokasi"];
+  requiredHeaders[SHEET_NAMES.CASE_REPORTS] = ["ID Kes", "ID Program", "Status", "Masa Laporan", "Responder", "Nama Pesakit"];
   requiredHeaders[SHEET_NAMES.PROGRAM_DETAILS] = PROGRAM_DETAILS_HEADERS;
   
   if (requiredHeaders[sheetName]) {
@@ -502,7 +502,6 @@ function mecc_getCaseReports(programId) {
   var data = sheet.getRange(2, 1, sheet.getLastRow() - 1, sheet.getLastColumn()).getValues();
   var headerMap = mecc_getHeaderMap(sheet);
   
-  // Use MECC app's expected headers, but also look for 'Responder'
   var indices = { 
     id: headerMap["ID Kes"], 
     progId: headerMap["ID Program"], 
@@ -510,7 +509,8 @@ function mecc_getCaseReports(programId) {
     status: headerMap["Status"], 
     ts: headerMap["Masa Laporan"], 
     loc: headerMap["Lokasi"],
-    reporter: headerMap["Responder"] // Try to get the responder name
+    reporter: headerMap["Responder"],
+    patientName: headerMap["Nama Pesakit"]
   };
 
   if (indices.id === undefined || indices.progId === undefined) {
@@ -525,7 +525,8 @@ function mecc_getCaseReports(programId) {
       status: r[indices.status], 
       timestamp: r[indices.ts], 
       location: r[indices.loc],
-      reporterName: (indices.reporter !== undefined) ? r[indices.reporter] : null // Add reporterName to response
+      reporterName: (indices.reporter !== undefined) ? r[indices.reporter] : null,
+      patientName: (indices.patientName !== undefined) ? r[indices.patientName] : null
     };
   });
   return mecc_response(result);

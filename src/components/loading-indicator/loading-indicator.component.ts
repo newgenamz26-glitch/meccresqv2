@@ -6,37 +6,44 @@ import { CommonModule } from '@angular/common';
   imports: [CommonModule],
   template: `
     <div 
-      class="flex flex-col items-center justify-center gap-4"
+      class="flex flex-col items-center justify-center gap-2"
       [class.py-8]="size() === 'large'"
       [class.py-4]="size() === 'small'"
     >
-      <div class="relative" 
-          [class.w-24]="size() === 'large'" [class.h-24]="size() === 'large'"
-          [class.w-16]="size() === 'small'" [class.h-16]="size() === 'small'">
-        <svg class="w-full h-full transform -rotate-90" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <circle cx="50" cy="50" [attr.r]="radius" stroke="currentColor" stroke-width="10" class="text-sky-100"/>
-          <circle 
-            cx="50" cy="50" [attr.r]="radius" 
-            stroke="currentColor" stroke-width="10" stroke-linecap="round"
-            class="text-sky-500"
-            [style.stroke-dasharray]="circumference()"
-            [style.stroke-dashoffset]="strokeDashoffset()"
-            style="transition: stroke-dashoffset 0.1s linear;"
-          />
-        </svg>
-        <div class="absolute inset-0 flex items-center justify-center">
+      <div 
+        [class.w-48]="size() === 'large'"
+        [class.w-32]="size() === 'small'"
+      > <!-- "short" and centered by parent 'items-center' -->
+        <div class="flex justify-between items-center mb-1">
+          @if (message()) {
+            <p 
+              class="font-semibold text-slate-500"
+              [class.text-sm]="size() === 'large'"
+              [class.text-xs]="size() === 'small'"
+            >{{ message() }}</p>
+          }
           <span 
-            class="font-black text-sky-600 tabular-nums"
-            [class.text-xl]="size() === 'large'"
-            [class.text-base]="size() === 'small'"
+            class="font-bold text-sky-600 tabular-nums"
+            [class.text-sm]="size() === 'large'"
+            [class.text-xs]="size() === 'small'"
           >
-            {{ flooredPercentage() }}<span class="text-xs">%</span>
+              {{ flooredPercentage() }}%
           </span>
         </div>
+        <div 
+          class="w-full bg-sky-100 rounded-full"
+          [class.h-2.5]="size() === 'large'"
+          [class.h-2]="size() === 'small'"
+        >
+            <div 
+              class="bg-gradient-to-r from-sky-400 to-blue-500 rounded-full"
+              [class.h-2.5]="size() === 'large'"
+              [class.h-2]="size() === 'small'"
+              [style.width.%]="percentage()"
+              style="transition: width 0.1s linear;"
+            ></div>
+        </div>
       </div>
-      @if (message()) {
-        <p class="text-xs font-semibold text-slate-500">{{ message() }}</p>
-      }
     </div>
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -51,11 +58,6 @@ export class LoadingIndicatorComponent implements OnInit, OnDestroy {
   flooredPercentage = computed(() => Math.floor(this.percentage() || 0));
   private startTime!: number;
   private animationFrameId?: number;
-
-  // SVG properties
-  readonly radius = 45;
-  readonly circumference = computed(() => 2 * Math.PI * this.radius);
-  readonly strokeDashoffset = computed(() => this.circumference() * (1 - (this.percentage() || 0) / 100));
 
   ngOnInit(): void {
     this.startTime = Date.now();

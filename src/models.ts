@@ -25,6 +25,7 @@ export interface CaseReport {
   timestamp: string;
   location: string;
   reporterName?: string;
+  patientName?: string;
 }
 
 export interface Checkpoint {
